@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>گزارش ماهانه مرکز تماس زودکس - آبان ۱۴۰۴</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003.1/fonts/webfonts/Vazirmatn-font-face.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --accent-soft:#dbeafe;
+      --good:#16a34a;
+      --warn:#facc15;
+      --bad:#dc2626;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      padding:24px;
+      font-family:"Vazirmatn",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:linear-gradient(135deg,#f3f4ff,#e0f2fe);
+      color:var(--ink);
+    }
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      background:var(--card);
+      border-radius:20px;
+      padding:24px 24px 32px;
+      box-shadow:0 18px 45px rgba(15,23,42,0.15);
+      border:1px solid rgba(148,163,184,0.4);
+    }
+    h1,h2,h3{margin:0;}
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:24px;
+    }
+    .title-block h1{
+      font-size:26px;
+      margin-bottom:4px;
+    }
+    .title-block p{
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .pill{
+      padding:6px 12px;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-size:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .pill span.dot{
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      background:var(--accent);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
+      margin-bottom:16px;
+    }
+    @media(max-width:960px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .header{flex-direction:column;}
+    }
+    @media(max-width:640px){
+      .grid{grid-template-columns:repeat(1,minmax(0,1fr));}
+      body{padding:12px;}
+      .container{padding:16px;}
+    }
+    .card{
+      background:radial-gradient(circle at top left,#f9fafb,#ffffff);
+      border-radius:16px;
+      padding:12px 14px;
+      border:1px solid rgba(209,213,219,0.8);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at top,#e0f2fe00,#bfdbfe33);
+      opacity:0.9;
+      pointer-events:none;
+    }
+    .card-title{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:4px;
+      position:relative;
+      z-index:1;
+    }
+    .card-value{
+      font-size:18px;
+      font-weight:700;
+      position:relative;
+      z-index:1;
+    }
+    .card-sub{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+      position:relative;
+      z-index:1;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      border-radius:999px;
+      padding:2px 8px;
+      font-size:11px;
+      font-weight:500;
+      position:absolute;
+      left:8px;
+      top:8px;
+      z-index:2;
+    }
+    .badge.good{background:#dcfce7;color:#166534;}
+    .badge.mid{background:#fef9c3;color:#854d0e;}
+    .badge.bad{background:#fee2e2;color:#991b1b;}
+    .badge .dot{
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:currentColor;
+    }
+    .section{
+      margin-top:18px;
+    }
+    .section h2{
+      font-size:18px;
+      margin-bottom:6px;
+    }
+    .section > p{
+      font-size:12px;
+      color:var(--muted);
+      margin:0 0 8px;
+    }
+    .split{
+      display:grid;
+      grid-template-columns:2.2fr 1.8fr;
+      gap:12px;
+      margin-top:8px;
+    }
+    @media(max-width:900px){
+      .split{grid-template-columns:1fr;}
+    }
+    .table-wrapper{
+      border-radius:14px;
+      border:1px solid rgba(209,213,219,0.9);
+      overflow:hidden;
+      background:#f9fafb;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:11px;
+    }
+    thead{background:#e5e7eb;}
+    th,td{
+      padding:6px 8px;
+      text-align:center;
+      border-bottom:1px solid #e5e7eb;
+      white-space:nowrap;
+    }
+    tbody tr:nth-child(even){background:#f9fafb;}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:40px;
+      padding:2px 6px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:500;
+    }
+    .tag.good{background:#dcfce7;color:#166534;}
+    .tag.mid{background:#fef9c3;color:#854d0e;}
+    .tag.bad{background:#fee2e2;color:#991b1b;}
+    canvas{max-width:100%;}
+    .legend{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:11px;
+      margin-top:4px;
+      color:var(--muted);
+    }
+    .legend span{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+    .legend-dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:#2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-block">
+        <h1>گزارش ماهانه مرکز تماس زودکس - آبان ۱۴۰۴</h1>
+        <p>تحلیل عملکرد «خدمات مشتریان» و «مجموعه‌ها» بر اساس تماس‌های ورودی (Incoming)</p>
+      </div>
+      <div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>۱. تصویر کلی مرکز تماس (خدمات مشتریان + مجموعه‌ها)</h2>
+      <p>در این بخش، عملکرد کل مرکز تماس در آبان ۱۴۰۴ بر اساس مجموع داده‌های خدمات مشتریان و تماس‌های مجموعه‌ها نمایش داده شده است.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">کل تماس‌های ورودی</div>
+          <div class="card-value">29,398</div>
+          <div class="card-sub">خدمات مشتریان + مجموعه‌ها</div>
+        </div>
+        <div class="card">
+          <div class="card-title">نرخ پاسخ‌گویی (Answer Rate)</div>
+          <div class="card-value">95.5٪</div>
+          <div class="card-sub">28,077 تماس پاسخ‌داده‌شده</div>
+        </div>
+        <div class="card">
+          <div class="card-title">تماس‌های از دست‌رفته (Lost)</div>
+          <div class="card-value">4.5٪</div>
+          <div class="card-sub">1,321 تماس (Abandoned + Missed)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">SLA پاسخ زیر ۲۰ ثانیه</div>
+          <div class="card-value">81.9٪</div>
+          <div class="card-sub">میانگین ASA حدود 17.5 ثانیه</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>۲. عملکرد خدمات مشتریان</h2>
+      <p>خلاصه عملکرد تماس‌های ورودی در صف خدمات مشتریان (CS) در طول آبان ۱۴۰۴.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">کل تماس‌ها - خدمات مشتریان</div>
+          <div class="card-value">25,930</div>
+          <div class="card-sub">24,723 تماس پاسخ‌داده‌شده</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Answer Rate</div>
+          <div class="card-value">95.3٪</div>
+          <div class="card-sub">تماس‌های از دست‌رفته: 4.7٪</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Abandoned / Missed</div>
+          <div class="card-value">2.9٪ / 1.8٪</div>
+          <div class="card-sub">752 Abandoned – 455 Missed</div>
+        </div>
+        <div class="card">
+          <div class="card-title">SLA و زمان پاسخ</div>
+          <div class="card-value">81.7٪</div>
+          <div class="card-sub">ASA ≈ 18 ثانیه | AHT ≈ 62 ثانیه</div>
+        </div>
+      </div>
+      <div class="split">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>شیفت</th>
+                <th>کل تماس</th>
+                <th>پاسخ‌داده‌شده</th>
+                <th>Lost٪</th>
+                <th>Abandoned٪</th>
+                <th>Missed٪</th>
+                <th>ASA (ثانیه)</th>
+                <th>SLA≤20s</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>صبح (08-16)</td>
+                <td>10,046</td>
+                <td>9,796</td>
+                <td><span class="tag good">2.5٪</span></td>
+                <td>0.9٪</td>
+                <td>1.6٪</td>
+                <td>13</td>
+                <td><span class="tag good">87.4٪</span></td>
+              </tr>
+              <tr>
+                <td>عصر (16-24)</td>
+                <td>15,884</td>
+                <td>14,927</td>
+                <td><span class="tag bad">6.0٪</span></td>
+                <td>4.2٪</td>
+                <td>1.9٪</td>
+                <td>20.7</td>
+                <td><span class="tag mid">78.6٪</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">تحلیل مدیریتی خدمات مشتریان</div>
+          <div class="card-sub" style="margin-top:6px; line-height:1.9;">
+            ● عملکرد کلی خدمات مشتریان در آبان با Answer Rate حدود ۹۵٪ و SLA حدود ۸۲٪ در سطح قابل دفاعی قرار دارد.<br/>
+            ● اختلاف معنی‌دار بین شیفت صبح و عصر دیده می‌شود؛ در شیفت عصر هم نرخ تماس‌های از دست‌رفته بالاتر است و هم SLA پایین‌تر است.<br/>
+            ● تمرکز روی بهبود چیدمان نیرو، مدیریت استراحت‌ها و کنترل صف در شیفت عصر، به‌خصوص در روزهای شلوغ، می‌تواند Lost را به زیر ۴٪ برساند.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>۳. عملکرد مجموعه‌ها</h2>
+      <p>خلاصه عملکرد تماس‌های ورودی در صف پشتیبانی مجموعه‌ها در آبان ۱۴۰۴.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">کل تماس‌ها - مجموعه‌ها</div>
+          <div class="card-value">3,468</div>
+          <div class="card-sub">3,354 تماس پاسخ‌داده‌شده</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Answer Rate</div>
+          <div class="card-value">96.7٪</div>
+          <div class="card-sub">Lost فقط 3.3٪</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Abandoned / Missed</div>
+          <div class="card-value">0.1٪ / 3.2٪</div>
+          <div class="card-sub">۳ تماس رهاشده – ۱۱۱ تماس بی‌پاسخ</div>
+        </div>
+        <div class="card">
+          <div class="card-title">SLA و زمان پاسخ</div>
+          <div class="card-value">83.0٪</div>
+          <div class="card-sub">ASA ≈ 13.8 ثانیه | AHT ≈ 110 ثانیه</div>
+        </div>
+      </div>
+      <div class="split">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>شیفت</th>
+                <th>کل تماس</th>
+                <th>پاسخ‌داده‌شده</th>
+                <th>Lost٪</th>
+                <th>Abandoned٪</th>
+                <th>Missed٪</th>
+                <th>ASA (ثانیه)</th>
+                <th>SLA≤20s</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>صبح (08-16)</td>
+                <td>1,464</td>
+                <td>1,427</td>
+                <td><span class="tag good">2.5٪</span></td>
+                <td>0.1٪</td>
+                <td>2.5٪</td>
+                <td>12.9</td>
+                <td><span class="tag good">84.8٪</span></td>
+              </tr>
+              <tr>
+                <td>عصر (16-24)</td>
+                <td>2,004</td>
+                <td>1,927</td>
+                <td><span class="tag mid">3.8٪</span></td>
+                <td>0.1٪</td>
+                <td>3.7٪</td>
+                <td>14.4</td>
+                <td><span class="tag mid">81.7٪</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">تحلیل مدیریتی مجموعه‌ها</div>
+          <div class="card-sub" style="margin-top:6px; line-height:1.9;">
+            ● پاسخ‌گویی به مجموعه‌ها با Answer Rate حدود ۹۷٪ و SLA بالای ۸۳٪ در وضعیت بسیار خوبی قرار دارد.<br/>
+            ● تقریباً تمام Lost مربوط به تماس‌های Missed است و تماس‌های Abandoned نزدیک به صفر است؛ یعنی صف و انتظار برای مجموعه‌ها کنترل‌شده است.<br/>
+            ● زمان مکالمه (AHT) در این صف بالاتر است که به‌دلیل ماهیت موضوعات (پیگیری سفارش، هماهنگی و ...) طبیعی است.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۴. عملکرد تیکت‌های مشتریان</h2>
+      <p>خلاصه وضعیت رسیدگی به تیکت‌های ثبت‌شده توسط مشتریان در آبان ۱۴۰۴ بر اساس زمان پاسخ‌گویی و رعایت SLA.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">کل تیکت‌های ثبت‌شده</div>
+          <div class="card-value">9,082</div>
+          <div class="card-sub">مجموع تیکت‌های مشتریان در آبان</div>
+        </div>
+        <div class="card">
+          <div class="card-title">تیکت‌های داخل SLA</div>
+          <div class="card-value">7,736 (85.2٪)</div>
+          <div class="card-sub">پاسخ‌داده‌شده در بازه تعریف‌شده SLA</div>
+        </div>
+        <div class="card">
+          <div class="card-title">تیکت‌های پاسخ‌داده‌شده زیر ۲ دقیقه</div>
+          <div class="card-value">4,172 (45.9٪)</div>
+          <div class="card-sub">بخش سریع‌ترین پاسخ‌ها (کمتر از ۲ دقیقه)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">خارج از SLA / رفت و برگشت / بعد از ۱۲ شب</div>
+          <div class="card-sub">خارج SLA: 540 (5.9٪) | رفت و برگشت: 500 (5.5٪) | بعد از ۱۲ شب: 306 (3.4٪)</div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-title">نمودار وضعیت پاسخ‌گویی تیکت‌ها بر اساس زمان پاسخ</div>
+          <canvas id="ticketDonut" height="160"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-title">تحلیل کوتاه عملکرد تیکت‌ها</div>
+          <div class="card-sub" style="margin-top:6px; line-height:1.9;">
+            ● در مجموع 9,082 تیکت ثبت شده که حدود 85.2٪ آن‌ها در محدوده SLA پاسخ‌داده شده‌اند.<br/>
+            ● تقریباً 45.9٪ تیکت‌ها کمتر از ۲ دقیقه پاسخ گرفته‌اند که نشان‌دهنده سرعت پاسخ‌گویی مناسب در بسیاری از موارد است.<br/>
+            ● حدود 5.9٪ تیکت‌ها خارج از SLA پاسخ گرفته‌اند و حدود 5.5٪ تیکت‌ها نیاز به رفت و برگشت داشته‌اند؛ این موارد می‌تواند محور بهبود کیفیت پاسخ و فرآیند پیگیری باشد.<br/>
+            ● حدود 3.4٪ تیکت‌ها بعد از ساعت ۱۲ شب ثبت شده‌اند که برای تصمیم‌گیری درباره پوشش شیفت شب و استفاده از اتوماسیون قابل توجه است.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۵. ترند روزانه - خدمات مشتریان</h2>
+      <p>نمودار زیر روند روزانه Answer Rate، SLA زیر ۲۰ ثانیه و ASA را برای خدمات مشتریان در آبان ۱۴۰۴ نشان می‌دهد.</p>
+      <div class="card">
+        <canvas id="csDailyChart" height="120"></canvas>
+      </div>
+    </div>
+    <div class="section">
+      <h2>ترند روزانه - مجموعه‌ها</h2>
+      <p>نمودار زیر روند روزانه Answer Rate، SLA زیر ۲۰ ثانیه و ASA را برای تماس‌های مجموعه‌ها در آبان ۱۴۰۴ نشان می‌دهد.</p>
+      <div class="card">
+        <canvas id="vendorDailyChart" height="120"></canvas>
+      </div>
+    </div>
+    <div class="section">
+      <h2>۶. جدول روزانه - خدمات مشتریان</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>مجموع</th>
+              <th>پاسخ</th>
+              <th>از دست رفته</th>
+              <th>Answer Rate</th>
+              <th>SLA≤20s</th>
+              <th>ASA (ثانیه)</th>
+              <th>AHT (ثانیه)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1404-08-01</td><td>1442</td><td>1231</td><td>211</td><td>85.37%</td><td>58.9%</td><td>43.14</td><td>56.5</td></tr>
+<tr><td>1404-08-02</td><td>1090</td><td>1038</td><td>52</td><td>95.23%</td><td>78.81%</td><td>18.32</td><td>62.17</td></tr>
+<tr><td>1404-08-03</td><td>803</td><td>771</td><td>32</td><td>96.01%</td><td>88.85%</td><td>12.92</td><td>60.64</td></tr>
+<tr><td>1404-08-04</td><td>954</td><td>912</td><td>42</td><td>95.6%</td><td>81.91%</td><td>14.93</td><td>62.91</td></tr>
+<tr><td>1404-08-05</td><td>985</td><td>947</td><td>38</td><td>96.14%</td><td>86.06%</td><td>13.2</td><td>58.14</td></tr>
+<tr><td>1404-08-06</td><td>910</td><td>867</td><td>43</td><td>95.27%</td><td>74.16%</td><td>20.54</td><td>67.7</td></tr>
+<tr><td>1404-08-07</td><td>989</td><td>928</td><td>61</td><td>93.83%</td><td>67.67%</td><td>26.28</td><td>61.08</td></tr>
+<tr><td>1404-08-08</td><td>1199</td><td>1066</td><td>133</td><td>88.91%</td><td>64.17%</td><td>44.68</td><td>57.95</td></tr>
+<tr><td>1404-08-09</td><td>1017</td><td>985</td><td>32</td><td>96.85%</td><td>86.4%</td><td>12.68</td><td>58.2</td></tr>
+<tr><td>1404-08-10</td><td>741</td><td>718</td><td>23</td><td>96.9%</td><td>84.68%</td><td>14.0</td><td>65.88</td></tr>
+<tr><td>1404-08-11</td><td>735</td><td>703</td><td>32</td><td>95.65%</td><td>80.65%</td><td>17.83</td><td>65.42</td></tr>
+<tr><td>1404-08-12</td><td>889</td><td>863</td><td>26</td><td>97.08%</td><td>84.82%</td><td>13.25</td><td>59.86</td></tr>
+<tr><td>1404-08-13</td><td>1000</td><td>940</td><td>60</td><td>94.0%</td><td>75.53%</td><td>22.07</td><td>64.29</td></tr>
+<tr><td>1404-08-14</td><td>942</td><td>920</td><td>22</td><td>97.66%</td><td>87.61%</td><td>12.54</td><td>58.65</td></tr>
+<tr><td>1404-08-15</td><td>1018</td><td>959</td><td>59</td><td>94.2%</td><td>75.39%</td><td>20.46</td><td>63.41</td></tr>
+<tr><td>1404-08-16</td><td>885</td><td>860</td><td>25</td><td>97.18%</td><td>86.4%</td><td>13.44</td><td>60.21</td></tr>
+<tr><td>1404-08-17</td><td>609</td><td>599</td><td>10</td><td>98.36%</td><td>90.32%</td><td>11.84</td><td>58.01</td></tr>
+<tr><td>1404-08-18</td><td>806</td><td>728</td><td>78</td><td>90.32%</td><td>78.16%</td><td>22.43</td><td>69.06</td></tr>
+<tr><td>1404-08-19</td><td>592</td><td>576</td><td>16</td><td>97.3%</td><td>90.97%</td><td>11.26</td><td>59.4</td></tr>
+<tr><td>1404-08-20</td><td>682</td><td>667</td><td>15</td><td>97.8%</td><td>92.05%</td><td>9.91</td><td>61.62</td></tr>
+<tr><td>1404-08-21</td><td>782</td><td>771</td><td>11</td><td>98.59%</td><td>78.34%</td><td>16.94</td><td>57.58</td></tr>
+<tr><td>1404-08-22</td><td>847</td><td>824</td><td>23</td><td>97.28%</td><td>88.35%</td><td>12.36</td><td>63.97</td></tr>
+<tr><td>1404-08-23</td><td>1070</td><td>1031</td><td>39</td><td>96.36%</td><td>83.8%</td><td>14.69</td><td>65.31</td></tr>
+<tr><td>1404-08-24</td><td>582</td><td>566</td><td>16</td><td>97.25%</td><td>86.75%</td><td>13.68</td><td>66.56</td></tr>
+<tr><td>1404-08-25</td><td>604</td><td>597</td><td>7</td><td>98.84%</td><td>94.47%</td><td>9.3</td><td>64.95</td></tr>
+<tr><td>1404-08-26</td><td>631</td><td>611</td><td>20</td><td>96.83%</td><td>90.34%</td><td>11.19</td><td>64.41</td></tr>
+<tr><td>1404-08-27</td><td>629</td><td>615</td><td>14</td><td>97.77%</td><td>89.11%</td><td>11.73</td><td>61.27</td></tr>
+<tr><td>1404-08-28</td><td>706</td><td>696</td><td>10</td><td>98.58%</td><td>93.1%</td><td>10.37</td><td>64.26</td></tr>
+<tr><td>1404-08-29</td><td>872</td><td>848</td><td>24</td><td>97.25%</td><td>87.62%</td><td>13.19</td><td>63.02</td></tr>
+<tr><td>1404-08-30</td><td>919</td><td>886</td><td>33</td><td>96.41%</td><td>82.62%</td><td>18.89</td><td>73.47</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="section">
+      <h2>جدول روزانه - مجموعه‌ها</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>تاریخ</th>
+              <th>مجموع</th>
+              <th>پاسخ</th>
+              <th>از دست رفته</th>
+              <th>Answer Rate</th>
+              <th>SLA≤20s</th>
+              <th>ASA (ثانیه)</th>
+              <th>AHT (ثانیه)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1404-08-01</td><td>172</td><td>157</td><td>15</td><td>91.28%</td><td>72.61%</td><td>19.1</td><td>98.36</td></tr>
+<tr><td>1404-08-02</td><td>112</td><td>109</td><td>3</td><td>97.32%</td><td>72.48%</td><td>21.07</td><td>111.73</td></tr>
+<tr><td>1404-08-03</td><td>123</td><td>120</td><td>3</td><td>97.56%</td><td>91.67%</td><td>8.81</td><td>104.57</td></tr>
+<tr><td>1404-08-04</td><td>108</td><td>105</td><td>3</td><td>97.22%</td><td>80.95%</td><td>15.84</td><td>88.34</td></tr>
+<tr><td>1404-08-05</td><td>110</td><td>106</td><td>4</td><td>96.36%</td><td>86.79%</td><td>12.32</td><td>122.93</td></tr>
+<tr><td>1404-08-06</td><td>114</td><td>109</td><td>5</td><td>95.61%</td><td>77.06%</td><td>17.53</td><td>96.51</td></tr>
+<tr><td>1404-08-07</td><td>133</td><td>131</td><td>2</td><td>98.5%</td><td>81.68%</td><td>14.24</td><td>101.98</td></tr>
+<tr><td>1404-08-08</td><td>120</td><td>114</td><td>6</td><td>95.0%</td><td>81.58%</td><td>13.63</td><td>109.03</td></tr>
+<tr><td>1404-08-09</td><td>154</td><td>147</td><td>7</td><td>95.45%</td><td>80.95%</td><td>13.31</td><td>100.39</td></tr>
+<tr><td>1404-08-10</td><td>104</td><td>101</td><td>3</td><td>97.12%</td><td>88.12%</td><td>10.65</td><td>118.88</td></tr>
+<tr><td>1404-08-11</td><td>113</td><td>109</td><td>4</td><td>96.46%</td><td>95.41%</td><td>7.88</td><td>113.37</td></tr>
+<tr><td>1404-08-12</td><td>118</td><td>116</td><td>2</td><td>98.31%</td><td>77.59%</td><td>15.67</td><td>106.38</td></tr>
+<tr><td>1404-08-13</td><td>125</td><td>121</td><td>4</td><td>96.8%</td><td>89.26%</td><td>11.98</td><td>145.4</td></tr>
+<tr><td>1404-08-14</td><td>134</td><td>131</td><td>3</td><td>97.76%</td><td>69.47%</td><td>23.48</td><td>97.72</td></tr>
+<tr><td>1404-08-15</td><td>120</td><td>115</td><td>5</td><td>95.83%</td><td>84.35%</td><td>12.43</td><td>115.3</td></tr>
+<tr><td>1404-08-16</td><td>129</td><td>123</td><td>6</td><td>95.35%</td><td>86.99%</td><td>10.39</td><td>100.3</td></tr>
+<tr><td>1404-08-17</td><td>110</td><td>106</td><td>4</td><td>96.36%</td><td>72.64%</td><td>18.5</td><td>150.47</td></tr>
+<tr><td>1404-08-18</td><td>102</td><td>102</td><td>0</td><td>100.0%</td><td>95.1%</td><td>7.26</td><td>115.01</td></tr>
+<tr><td>1404-08-19</td><td>100</td><td>99</td><td>1</td><td>99.0%</td><td>85.86%</td><td>11.68</td><td>103.59</td></tr>
+<tr><td>1404-08-20</td><td>111</td><td>109</td><td>2</td><td>98.2%</td><td>77.06%</td><td>15.17</td><td>117.68</td></tr>
+<tr><td>1404-08-21</td><td>115</td><td>109</td><td>6</td><td>94.78%</td><td>79.82%</td><td>15.06</td><td>97.64</td></tr>
+<tr><td>1404-08-22</td><td>129</td><td>125</td><td>4</td><td>96.9%</td><td>84.0%</td><td>13.06</td><td>102.43</td></tr>
+<tr><td>1404-08-23</td><td>117</td><td>114</td><td>3</td><td>97.44%</td><td>83.33%</td><td>12.64</td><td>122.82</td></tr>
+<tr><td>1404-08-24</td><td>85</td><td>83</td><td>2</td><td>97.65%</td><td>84.34%</td><td>11.69</td><td>134.8</td></tr>
+<tr><td>1404-08-25</td><td>89</td><td>87</td><td>2</td><td>97.75%</td><td>93.1%</td><td>10.7</td><td>89.69</td></tr>
+<tr><td>1404-08-26</td><td>98</td><td>94</td><td>4</td><td>95.92%</td><td>84.04%</td><td>13.36</td><td>94.61</td></tr>
+<tr><td>1404-08-27</td><td>96</td><td>92</td><td>4</td><td>95.83%</td><td>82.61%</td><td>14.37</td><td>115.9</td></tr>
+<tr><td>1404-08-28</td><td>86</td><td>84</td><td>2</td><td>97.67%</td><td>90.48%</td><td>10.61</td><td>116.27</td></tr>
+<tr><td>1404-08-29</td><td>126</td><td>121</td><td>5</td><td>96.03%</td><td>82.64%</td><td>15.92</td><td>97.61</td></tr>
+<tr><td>1404-08-30</td><td>115</td><td>115</td><td>0</td><td>100.0%</td><td>90.43%</td><td>9.03</td><td>121.83</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="section">
+      <h2>۷. جمع‌بندی مدیریتی آبان ۱۴۰۴</h2>
+      <div class="card">
+        <div class="card-sub" style="margin-top:4px; line-height:1.9;">
+          ● در سطح کل مرکز تماس، با Answer Rate حدود ۹۵.۵٪ و SLA نزدیک به ۸۲٪، عملکرد آبان در محدوده قابل قبول و قابل ارائه به مدیریت است.<br/>
+          ● نقطه تمرکز اصلی برای بهبود، شیفت عصر خدمات مشتریان است که هم نرخ Lost بالاتری دارد و هم SLA پایین‌تری نسبت به شیفت صبح.<br/>
+          ● پیشنهاد می‌شود برای روزها و شیفت‌های شلوغ (به‌خصوص ابتدای ماه و حوالی پایان هفته)، چیدمان نیرو، زمان‌بندی استراحت‌ها و ظرفیت پاسخ‌گویی شیفت عصر بازطراحی شود تا تماس‌های از دست‌رفته به زیر ۴٪ برسد.<br/>
+          ● </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const csLabels = ["1404-08-01","1404-08-02","1404-08-03","1404-08-04","1404-08-05","1404-08-06","1404-08-07","1404-08-08","1404-08-09","1404-08-10","1404-08-11","1404-08-12","1404-08-13","1404-08-14","1404-08-15","1404-08-16","1404-08-17","1404-08-18","1404-08-19","1404-08-20","1404-08-21","1404-08-22","1404-08-23","1404-08-24","1404-08-25","1404-08-26","1404-08-27","1404-08-28","1404-08-29","1404-08-30"];
+    const csAnswer = [85.37,95.23,96.01,95.6,96.14,95.27,93.83,88.91,96.85,96.9,95.65,97.08,94.0,97.66,94.2,97.18,98.36,90.32,97.3,97.8,98.59,97.28,96.36,97.25,98.84,96.83,97.77,98.58,97.25,96.41];
+    const csSLA = [58.9,78.81,88.85,81.91,86.06,74.16,67.67,64.17,86.4,84.68,80.65,84.82,75.53,87.61,75.39,86.4,90.32,78.16,90.97,92.05,78.34,88.35,83.8,86.75,94.47,90.34,89.11,93.1,87.62,82.62];
+    const csASA = [43.14,18.32,12.92,14.93,13.2,20.54,26.28,44.68,12.68,14.0,17.83,13.25,22.07,12.54,20.46,13.44,11.84,22.43,11.26,9.91,16.94,12.36,14.69,13.68,9.3,11.19,11.73,10.37,13.19,18.89];
+    const vendorLabels = ["1404-08-01","1404-08-02","1404-08-03","1404-08-04","1404-08-05","1404-08-06","1404-08-07","1404-08-08","1404-08-09","1404-08-10","1404-08-11","1404-08-12","1404-08-13","1404-08-14","1404-08-15","1404-08-16","1404-08-17","1404-08-18","1404-08-19","1404-08-20","1404-08-21","1404-08-22","1404-08-23","1404-08-24","1404-08-25","1404-08-26","1404-08-27","1404-08-28","1404-08-29","1404-08-30"];
+    const vendorAnswer = [91.28,97.32,97.56,97.22,96.36,95.61,98.5,95.0,95.45,97.12,96.46,98.31,96.8,97.76,95.83,95.35,96.36,100.0,99.0,98.2,94.78,96.9,97.44,97.65,97.75,95.92,95.83,97.67,96.03,100.0];
+    const vendorSLA = [72.61,72.48,91.67,80.95,86.79,77.06,81.68,81.58,80.95,88.12,95.41,77.59,89.26,69.47,84.35,86.99,72.64,95.1,85.86,77.06,79.82,84.0,83.33,84.34,93.1,84.04,82.61,90.48,82.64,90.43];
+    const vendorASA = [19.1,21.07,8.81,15.84,12.32,17.53,14.24,13.63,13.31,10.65,7.88,15.67,11.98,23.48,12.43,10.39,18.5,7.26,11.68,15.17,15.06,13.06,12.64,11.69,10.7,13.36,14.37,10.61,15.92,9.03];
+    function makeDailyChart(ctxId, labels, answer, sla, asa) {
+      const ctx = document.getElementById(ctxId).getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Answer Rate (%)',
+              data: answer,
+              yAxisID: 'y',
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: 1.5
+            },
+            {
+              label: 'SLA ≤20s (%)',
+              data: sla,
+              yAxisID: 'y',
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: 1.5
+            },
+            {
+              label: 'ASA (sec)',
+              data: asa,
+              yAxisID: 'y1',
+              tension: 0.35,
+              borderWidth: 2,
+              borderDash: [4,4],
+              pointRadius: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }
+            },
+            y: {
+              position: 'left',
+              suggestedMin: 60,
+              suggestedMax: 100,
+              ticks: { callback: (v)=> v + '%' }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { callback: (v)=> v + 's' }
+            }
+          },
+          plugins: {
+            legend: {
+              display: true,
+              labels: { usePointStyle: true, boxWidth: 8 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  if (ctx.dataset.label.includes('%')) return ctx.dataset.label + ': ' + ctx.formattedValue + '%';
+                  return ctx.dataset.label + ': ' + ctx.formattedValue + 's';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+    makeDailyChart('csDailyChart', csLabels, csAnswer, csSLA, csASA);
+    makeDailyChart('vendorDailyChart', vendorLabels, vendorAnswer, vendorSLA, vendorASA);
+
+    const ticketCtx = document.getElementById('ticketDonut').getContext('2d');
+    new Chart(ticketCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ["کمتر از ۲ دقیقه","۲ تا ۴ دقیقه","۴ تا ۶ دقیقه","۶ تا ۸ دقیقه","خارج از SLA"],
+        datasets: [{
+          data: [4172, 2194, 934, 436, 540],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
